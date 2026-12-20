@@ -1,6 +1,6 @@
 package sistem;
 
-public class Nekretnina {
+public abstract class Nekretnina implements Iznajmljivo {
 	private String sifra;
 	private String adresa;
 	private double povrsina;
