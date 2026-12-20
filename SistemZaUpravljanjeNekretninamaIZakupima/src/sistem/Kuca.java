@@ -6,9 +6,8 @@ public class Kuca extends Nekretnina {
 	
 	public Kuca(String sifra, String adresa, double povrsina, double mesecniZakup, double povrsinaDvorista, int brojSpratova) {
 		super(sifra, adresa, povrsina,mesecniZakup);
-		this.povrsinaDvorista = povrsinaDvorista;
-		this.brojSpratova = brojSpratova;
-		
+		setPovrsinaDvorista(povrsinaDvorista);
+		setBrojSpratova(brojSpratova);		
 	}
 	
 	public double getPovrsinaDvorista() {
@@ -17,10 +16,12 @@ public class Kuca extends Nekretnina {
 	}
 	
 	public void setPovrsinaDvorista(double povrsinaDvorista) {
-		if(povrsinaDvorista >= 0) {
-			this.povrsinaDvorista = povrsinaDvorista;
+		if (povrsinaDvorista < 0) {
+			throw new IllegalArgumentException("Površina dvorišta ne može biti negativna!");
+		}		
+		this.povrsinaDvorista = povrsinaDvorista;
 			
-		}
+		
 	}
 	
 	public int getBrojSpratova() {
@@ -29,9 +30,11 @@ public class Kuca extends Nekretnina {
 	}
 
 	public void setBrojSpratova(int brojSpratova) {
-		if(brojSpratova >= 1) {
-			this.brojSpratova = brojSpratova;
-		}
+		if (brojSpratova < 1) {
+			throw new IllegalArgumentException("Kuća mora imati bar 1 sprat!");
+		}			
+		this.brojSpratova = brojSpratova;
+		
 	}
 	
 	@Override

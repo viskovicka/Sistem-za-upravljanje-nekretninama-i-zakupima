@@ -10,8 +10,7 @@ public class Stan extends Nekretnina {
 		super(sifra, adresa, povrsina, mesecniZakup);
 		this.sprat = sprat;
 		this.imaLift = imaLift;
-		this.povrsinaTerase = povrsinaTerase;
-		
+		setPovrsinaTerase(povrsinaTerase);		
 	}
 	
 	public int getSprat() {
@@ -39,9 +38,11 @@ public class Stan extends Nekretnina {
 	}
 	
 	public void setPovrsinaTerase(double povrsinaTerase) {
-		if(povrsinaTerase >= 0) {
-			this.povrsinaTerase = povrsinaTerase;
+		if (povrsinaTerase < 0) {
+			throw new IllegalArgumentException("Površina terase ne može biti negativna!");
 		}
+		this.povrsinaTerase = povrsinaTerase;
+		
 	}
 	
 	@Override

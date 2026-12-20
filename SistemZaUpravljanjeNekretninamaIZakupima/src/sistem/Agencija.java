@@ -36,7 +36,7 @@ public class Agencija {
 	
 	public void dodajKlijenta(Klijent klijent) {
 		if(klijent == null) {
-			throw new IllegalArgumentException("");
+			throw new IllegalArgumentException("Polje klijent ne može biti prazno !");
 		}
 		if(!klijenti.contains(klijent)) {
 			klijenti.add(klijent);
@@ -133,4 +133,3 @@ public class Agencija {
 	}
 	
 }
-;
